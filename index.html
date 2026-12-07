@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6f3045">
+  <meta name="description" content="Tresses et coiffure à Mahanoro, sur rendez-vous. Des coiffures propres, précises et réalisées avec soin.">
+  <title>Tresses & Coiffure — Mahanoro</title>
+  <style>
+    :root { --ink:#272327; --muted:#716a6e; --paper:#fbfaf8; --surface:#fff; --line:#e9e2e1; --plum:#6f3045; --plum-dark:#542238; --sand:#c59c62; --soft:#f3eeeb; --shadow:0 16px 40px rgba(62,37,43,.08); --font-body:"Aptos","Segoe UI","Helvetica Neue",Arial,sans-serif; --font-display:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:var(--font-body); line-height:1.6; }
+    a { color:inherit; text-decoration:none; }
+    button, input, select { font:inherit; }
+    .wrap { width:min(1120px, calc(100% - 32px)); margin:auto; }
+    .eyebrow { color:var(--plum); font-size:.72rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    .topbar { padding:18px 0; border-bottom:1px solid rgba(111,48,69,.08); }
+    .topbar-inner { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:-.02em; }
+    .brand-mark { display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:var(--plum); color:#fff; font-family:var(--font-display); font-size:1.15rem; }
+    .top-link { color:var(--plum); font-size:.82rem; font-weight:750; }
+    .language-picker { display:flex; align-items:center; gap:7px; color:var(--muted); font-size:.75rem; font-weight:800; }
+    .language-picker select { min-height:34px; width:auto; padding:0 27px 0 9px; border-radius:999px; font-size:.76rem; }
+    .hero { padding:58px 0 46px; }
+    .hero-grid { display:grid; grid-template-columns:1.1fr .9fr; align-items:center; gap:56px; }
+    h1, h2, h3 { margin:0; line-height:1.1; letter-spacing:-.025em; }
+    h1 { max-width:680px; font-family:var(--font-display); font-size:clamp(2.8rem, 8vw, 5.6rem); font-weight:500; }
+    h1 em { color:var(--plum); font-style:normal; }
+    .hero-copy { max-width:580px; margin:24px 0 30px; color:var(--muted); font-size:1.05rem; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:10px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:0 18px; border:1px solid transparent; border-radius:999px; cursor:pointer; font-weight:800; transition:transform .2s ease, background .2s ease, color .2s ease; }
+    .btn:hover { transform:translateY(-2px); }
+    .btn-primary { background:var(--plum); color:#fff; }
+    .btn-primary:hover { background:var(--plum-dark); }
+    .btn-quiet { border-color:var(--line); background:var(--surface); color:var(--plum); }
+    .hero-card { position:relative; min-height:300px; overflow:hidden; padding:28px; border-radius:28px; background:linear-gradient(145deg, #eadfd9, #f7f2ed 58%, #dfc39c); box-shadow:var(--shadow); }
+    .hero-card:before { content:""; position:absolute; inset:0; border-radius:inherit; background:linear-gradient(110deg, rgba(25,16,20,.48), rgba(25,16,20,.08) 75%); pointer-events:none; }
+    .hero-photo { position:absolute; inset:0; width:47%; height:100%; object-fit:cover; object-position:center 34%; }
+    .hero-card > .eyebrow { position:relative; z-index:1; color:#fff; text-shadow:0 1px 5px rgba(0,0,0,.55); }
+    .hero-note { position:absolute; z-index:1; right:24px; bottom:24px; width:min(210px, 52%); padding:16px; border-radius:18px; background:rgba(255,255,255,.88); backdrop-filter:blur(8px); font-size:.87rem; }
+    .hero-note strong { display:block; color:var(--plum); margin-bottom:5px; }
+    .hero-photo-credit { display:block; margin-top:8px; color:var(--muted); font-size:.66rem; }
+    .hero-photo-credit a { color:var(--plum); text-decoration:underline; text-underline-offset:2px; }
+    .section { padding:56px 0; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:24px; }
+    h2 { font-family:var(--font-display); font-size:clamp(2rem, 5vw, 3.35rem); font-weight:500; }
+    .section-intro { max-width:430px; color:var(--muted); }
+    .services-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+    .service-card { overflow:hidden; border:1px solid var(--line); border-radius:20px; background:var(--surface); box-shadow:0 8px 25px rgba(61,35,42,.04); }
+    .service-photo { position:relative; display:grid; place-items:center; width:100%; height:170px; overflow:hidden; padding:0; border:0; background:linear-gradient(135deg,#d7b4ad,#f1e7d5); cursor:zoom-in; }
+    .service-photo img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .25s ease; }
+    .service-photo:hover img { transform:scale(1.04); }
+    .service-photo:focus-visible { outline:3px solid var(--sand); outline-offset:-3px; }
+    .photo-zoom { position:absolute; right:10px; bottom:10px; display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:rgba(255,255,255,.92); color:var(--plum); font-size:1.2rem; font-weight:800; box-shadow:0 2px 8px rgba(39,35,39,.2); }
+    .photo-fallback { position:absolute; inset:0; display:grid; place-items:center; color:rgba(111,48,69,.75); font-family:var(--font-display); font-size:3rem; }
+    .service-body { padding:17px; }
+    .tag { display:inline-block; margin-bottom:11px; color:var(--sand); font-size:.69rem; font-weight:850; letter-spacing:.1em; text-transform:uppercase; }
+    .service-body h3 { margin-bottom:9px; font-family:var(--font-display); font-size:1.32rem; font-weight:500; }
+    .service-body p { min-height:72px; margin:0 0 15px; color:var(--muted); font-size:.88rem; }
+    .service-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .price { color:var(--plum); font-size:.83rem; font-weight:850; }
+    .choose { padding:8px 11px; border:0; border-radius:999px; background:var(--soft); color:var(--plum); cursor:pointer; font-size:.75rem; font-weight:800; }
+    .choose:hover, .choose.is-selected { background:var(--plum); color:#fff; }
+    .how { background:var(--soft); }
+    .how-grid { display:grid; grid-template-columns:.95fr 1.05fr; gap:50px; align-items:start; }
+    .steps { display:grid; gap:15px; }
+    .step { display:grid; grid-template-columns:34px 1fr; gap:14px; padding:18px 0; border-bottom:1px solid rgba(111,48,69,.12); }
+    .step-number { display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:var(--plum); color:#fff; font-size:.78rem; font-weight:800; }
+    .step h3 { margin-bottom:5px; font-family:var(--font-display); font-size:1.05rem; font-weight:500; }
+    .step p { margin:0; color:var(--muted); font-size:.9rem; }
+    .availability { padding:25px; border-radius:22px; background:var(--plum); color:#fff; }
+    .availability .eyebrow { color:#e6c893; }
+    .availability h3 { margin:12px 0 20px; font-family:var(--font-display); font-size:1.7rem; font-weight:500; }
+    .availability-line { display:flex; justify-content:space-between; gap:18px; padding:13px 0; border-top:1px solid rgba(255,255,255,.19); font-size:.9rem; }
+    .availability-line span:last-child { text-align:right; color:#f3ddae; font-weight:750; }
+    .booking-grid { display:grid; grid-template-columns:.8fr 1.2fr; gap:50px; align-items:start; }
+    .booking-copy p { color:var(--muted); }
+    .booking-form { display:grid; gap:14px; padding:24px; border:1px solid var(--line); border-radius:22px; background:var(--surface); box-shadow:var(--shadow); }
+    label { display:grid; gap:7px; color:var(--ink); font-size:.8rem; font-weight:800; }
+    input, select { width:100%; min-height:46px; padding:0 13px; border:1px solid var(--line); border-radius:11px; outline:none; background:#fff; color:var(--ink); }
+    input:focus, select:focus { border-color:var(--plum); box-shadow:0 0 0 3px rgba(111,48,69,.1); }
+    .form-note { margin:0; color:var(--muted); font-size:.78rem; }
+    .messenger-note { margin:0; color:var(--muted); font-size:.72rem; }
+    .contact-row { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:10px; }
+    .contact-row .btn { min-height:42px; padding:0 11px; font-size:.78rem; }
+    .footer { padding:28px 0 38px; border-top:1px solid var(--line); color:var(--muted); font-size:.82rem; }
+    .footer-inner { display:flex; justify-content:space-between; gap:20px; }
+    .footer-links { display:flex; flex-wrap:wrap; gap:16px; color:var(--plum); font-weight:750; }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    .photo-dialog { position:fixed; inset:0; width:min(960px, calc(100% - 24px)); max-width:none; max-height:calc(100vh - 24px); margin:auto; padding:16px; border:0; border-radius:20px; background:#fff; color:var(--ink); box-shadow:0 20px 70px rgba(0,0,0,.35); }
+    .photo-dialog::backdrop { background:rgba(24,16,20,.84); }
+    .photo-dialog-close { position:absolute; z-index:1; top:10px; right:10px; display:grid; place-items:center; width:42px; height:42px; border:0; border-radius:50%; background:rgba(255,255,255,.94); color:var(--plum); cursor:pointer; font-size:1.6rem; line-height:1; box-shadow:0 2px 10px rgba(0,0,0,.18); }
+    .photo-dialog figure { display:grid; gap:12px; margin:0; }
+    .photo-dialog img { display:block; max-width:100%; max-height:78vh; margin:auto; object-fit:contain; }
+    .photo-dialog figcaption { padding:0 4px 2px; }
+    .photo-dialog figcaption strong { font-family:var(--font-display); font-size:1.18rem; font-weight:500; }
+    .photo-dialog-caption { margin:4px 0; color:var(--muted); font-size:.88rem; }
+    .photo-dialog-credit { color:var(--muted); font-size:.75rem; }
+    .photo-dialog-credit a { color:var(--plum); text-decoration:underline; text-underline-offset:2px; }
+    @media (max-width:850px) { .hero-grid, .how-grid, .booking-grid { grid-template-columns:1fr; gap:28px; } .hero-card { min-height:220px; } .services-grid { grid-template-columns:repeat(2,1fr); } .booking-copy { max-width:560px; } }
+    @media (max-width:560px) { .wrap { width:min(100% - 24px, 520px); } .topbar { padding:14px 0; } .topbar-inner { flex-wrap:wrap; } .top-link { font-size:.74rem; } .language-picker { order:3; width:100%; justify-content:flex-end; } .hero { padding:42px 0 30px; } h1 { font-size:clamp(2.65rem, 15vw, 4.4rem); } .hero-copy { font-size:.96rem; } .hero-actions .btn { flex:1; } .hero-card { min-height:270px; } .hero-photo { width:43%; } .hero-note { right:14px; bottom:14px; width:min(210px, 58%); padding:14px; font-size:.82rem; } .section { padding:42px 0; } .section-head { display:block; } .section-intro { margin-top:12px; } .services-grid { gap:10px; } .service-photo { height:135px; } .service-body { padding:13px; } .service-body h3 { font-size:1.13rem; } .service-body p { min-height:104px; font-size:.82rem; } .service-foot { display:block; } .choose { width:100%; margin-top:10px; } .contact-row { grid-template-columns:repeat(2,1fr); } .footer-inner { display:block; } .footer-links { margin-top:14px; } .photo-dialog { padding:12px; } .photo-dialog img { max-height:72vh; } }
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="wrap topbar-inner"><a class="brand" href="#top" data-content-aria="homeAriaLabel" aria-label="Retour en haut"><span class="brand-mark">T</span><span data-business>Tresses & Coiffure</span></a><a class="top-link" data-i18n="reserve" href="#reservation">Prendre rendez-vous <span aria-hidden="true">↗</span></a><label class="language-picker"><span data-i18n="languageLabel">Langue</span><select id="language-select" data-content-aria="languageSelectAriaLabel" aria-label="Choisir la langue"><option value="fr">Français</option><option value="mg">Malagasy</option><option value="en">English</option></select></label></div></header>
+  <main id="top">
+    <section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow" data-i18n="heroEyebrow" data-city>Mahanoro — sur rendez-vous</div><h1 data-i18n="heroTitle">Des tresses qui parlent de vous.</h1><p class="hero-copy" data-tagline>Des tresses propres, précises et réalisées avec soin, à votre rythme.</p><div class="hero-actions"><a class="btn btn-primary" data-i18n="heroCta" href="#prestations">Voir les modèles <span aria-hidden="true">↓</span></a><a class="btn btn-quiet" data-i18n="whatsappCta" data-whatsapp href="#reservation">Écrire sur WhatsApp</a></div></div><div class="hero-card" data-content-aria="heroCardAriaLabel" aria-label="Présentation du service"><img class="hero-photo" src="images/tresse29.jpg" alt="Femme souriante portant un chignon tressé" data-content-alt="heroPhotoAlt"><div class="eyebrow" data-i18n="manualEyebrow">Le geste manuel</div><div class="hero-note"><strong data-i18n="manualTitle">Propre. Précis. Personnel.</strong><span data-i18n="manualText">Chaque rendez-vous est préparé avec attention, pour une coiffure confortable et durable.</span><small class="hero-photo-credit"><span data-content="photoCreditLabel">Photo :</span> <a href="https://www.pexels.com/photo/selective-focus-photography-of-smiling-woman-wearing-plaid-collared-top-3252637/" target="_blank" rel="noopener noreferrer">Gloria Edukere — Pexels</a></small></div></div></div></section>
+    <section class="section" id="prestations"><div class="wrap"><div class="section-head"><div><div class="eyebrow" data-i18n="servicesEyebrow">Nos savoir-faire</div><h2 data-i18n="servicesTitle">Choisissez votre style</h2></div><p class="section-intro" data-i18n="servicesIntro">Des modèles pensés pour le quotidien, l’école, les sorties ou simplement l’envie de changer.</p></div><div class="services-grid" id="services-grid"></div></div></section>
+    <section class="section how"><div class="wrap how-grid"><div><div class="eyebrow" data-i18n="howEyebrow">Simple et clair</div><h2 data-i18n="howTitle">Comment ça marche</h2><div class="steps" id="steps"></div></div><aside class="availability"><div class="eyebrow" data-i18n="availabilityEyebrow">Disponibilités</div><h3 data-i18n="availabilityTitle">On trouve un moment qui vous convient.</h3><div class="availability-line"><span data-content="daysLabel">Jours</span><span data-content="availabilityDays" data-days>Du lundi au samedi</span></div><div class="availability-line"><span data-content="hoursLabel">Horaires</span><span data-content="availabilityHours" data-hours>08h00 — 17h00</span></div><p data-content="availabilityNote" data-availability-note style="margin:18px 0 0;color:#f7eee8;font-size:.85rem"></p></aside></div></section>
+    <section class="section" id="reservation"><div class="wrap booking-grid"><div class="booking-copy"><div class="eyebrow" data-i18n="bookingEyebrow">Votre rendez-vous</div><h2 data-i18n="bookingTitle">Réserver en quelques secondes</h2><p data-i18n="bookingIntro">Remplissez les trois champs : un message prêt à envoyer sera préparé pour vous. Nous confirmerons ensuite le jour et le lieu du rendez-vous.</p></div><form class="booking-form" id="booking-form"><label for="first-name" data-i18n="firstName">Votre prénom<input id="first-name" name="first-name" type="text" autocomplete="given-name" data-content-placeholder="firstNamePlaceholder" placeholder="Ex. : Fara" required></label><label for="style" data-i18n="styleLabel">Modèle choisi<select id="style" name="style" required><option value="" data-i18n="stylePlaceholder">Choisir un modèle</option></select></label><label for="day" data-i18n="dayLabel">Jour souhaité<input id="day" name="day" type="text" data-content-placeholder="dayPlaceholder" placeholder="Ex. : samedi 14 décembre" required></label><p class="form-note" id="message-preview" data-i18n="messagePlaceholder">Le message de réservation apparaîtra ici après avoir rempli le formulaire.</p><div class="contact-row"><button class="btn btn-primary" data-i18n="whatsappCta" type="submit">WhatsApp</button><a class="btn btn-quiet" data-i18n="sms" data-sms href="#">SMS</a><a class="btn btn-quiet" data-i18n="call" data-tel href="#">Appeler</a><a class="btn btn-quiet" data-i18n="messenger" data-messenger href="#">Messenger</a></div><p class="messenger-note" data-i18n="messengerNote">Messenger ouvre la conversation directe, sans texte pré-rempli.</p></form></div></section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><div><strong data-business>Tresses & Coiffure</strong><br><span data-city-short>Mahanoro</span> · <span data-i18n="footerConfirm">Rendez-vous sur confirmation.</span></div><nav class="footer-links" data-content-aria="footerLinksAriaLabel" aria-label="Liens rapides"><a data-facebook href="#">Facebook</a><a data-whatsapp href="#">WhatsApp</a><a data-messenger href="#">Messenger</a></nav></div></footer>
+  <dialog class="photo-dialog" id="photo-dialog" aria-labelledby="photo-dialog-title">
+    <button class="photo-dialog-close" id="photo-dialog-close" type="button" aria-label="Fermer la photo">×</button>
+    <figure>
+      <img id="photo-dialog-image" alt="">
+      <figcaption>
+        <strong id="photo-dialog-title"></strong>
+        <p class="photo-dialog-caption" id="photo-dialog-caption"></p>
+        <small class="photo-dialog-credit" id="photo-dialog-credit"></small>
+      </figcaption>
+    </figure>
+  </dialog>
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const c = window.SITE_CONFIG;
+      const $ = (selector) => document.querySelector(selector);
+      const $$ = (selector) => [...document.querySelectorAll(selector)];
+      const enc = (value) => encodeURIComponent(value);
+      const phoneClean = c.phone.replace(/\s/g, '');
+      const savedLanguage = localStorage.getItem('tresses-language');
+      let currentLanguage = c.translations[savedLanguage] ? savedLanguage : 'fr';
+      const t = (key) => c.translations[currentLanguage]?.[key] || c.translations.fr[key] || key;
+      const contentFor = () => c.content[currentLanguage] || c.content.fr;
+      const photoDialog = $('#photo-dialog');
+      const showPhoto = (style) => {
+        const content = contentFor();
+        const translated = content.styles[style.id] || c.content.fr.styles[style.id];
+        const photo = c.gallery.find((item) => item.image === style.image);
+        $('#photo-dialog-image').src = style.image;
+        $('#photo-dialog-image').alt = translated.name;
+        $('#photo-dialog-title').textContent = translated.name;
+        $('#photo-dialog-caption').textContent = photo
+          ? (content.gallery[photo.id] || c.content.fr.gallery[photo.id])
+          : translated.description;
+        const credit = $('#photo-dialog-credit');
+        credit.replaceChildren();
+        if (photo) {
+          credit.append(`${content.photoCreditLabel || c.content.fr.photoCreditLabel} `);
+          const source = document.createElement('a');
+          source.href = photo.creditUrl;
+          source.target = '_blank';
+          source.rel = 'noopener noreferrer';
+          source.textContent = photo.credit;
+          credit.append(source);
+          if (photo.license && photo.licenseUrl) {
+            credit.append(' · ');
+            const license = document.createElement('a');
+            license.href = photo.licenseUrl;
+            license.target = '_blank';
+            license.rel = 'noopener noreferrer';
+            license.textContent = photo.license;
+            credit.append(license);
+          }
+        }
+        photoDialog.showModal();
+      };
+      const messageFor = () => {
+        const content = contentFor();
+        const name = $('#first-name').value.trim() || content.nameFallback;
+        const style = $('#style').value ? ($('#style').selectedOptions[0]?.text || content.styleFallback) : content.styleFallback;
+        const day = $('#day').value.trim() || content.dayFallback;
+        if (currentLanguage === 'mg') return `Salama, ${name} no anarako. Te hamandrika taovolo « ${style} » aho amin’ny ${day} any ${c.city}. Azafady hamafiso ny fahafahana sy ny toerana.`;
+        if (currentLanguage === 'en') return `Hello, my name is ${name}. I would like to book a “${style}” hairstyle for ${day} in ${c.city}. Please confirm availability and the appointment location.`;
+        return `Bonjour, je m'appelle ${name}. Je souhaite réserver une coiffure « ${style} » pour ${day} à ${c.city}. Merci de me confirmer la disponibilité et le lieu du rendez-vous.`;
+      };
+      $$('[data-business]').forEach((el) => el.textContent = c.businessName);
+      $$('[data-city]').forEach((el) => el.textContent = `${c.city} — sur rendez-vous`);
+      $$('[data-city-short]').forEach((el) => el.textContent = c.city);
+      $('[data-tagline]').textContent = c.tagline;
+      $$('[data-facebook]').forEach((el) => el.href = c.facebookUrl);
+      $$('[data-messenger]').forEach((el) => el.href = c.messengerUrl);
+      $$('[data-whatsapp]').forEach((el) => el.href = `https://wa.me/${c.whatsapp}`);
+      $('[data-sms]').href = `sms:${phoneClean}`;
+      $('[data-tel]').href = `tel:${phoneClean}`;
+      const renderServices = () => {
+        $('#services-grid').innerHTML = c.styles.map((style) => `<article class="service-card"><button class="service-photo" type="button" data-view-photo="${style.id}" aria-haspopup="dialog" aria-label="Voir la photo en détail : ${style.name}" title="Voir la photo en détail"><img src="${style.image}" alt="${style.name}" data-style-alt="${style.id}" loading="lazy" onerror="this.style.display='none';this.closest('button').disabled=true"><span class="photo-fallback" data-style-fallback="${style.id}" aria-hidden="true">${style.name.charAt(0)}</span><span class="photo-zoom" aria-hidden="true">↗</span></button><div class="service-body"><span class="tag" data-style-tag="${style.id}">${style.tag}</span><h3 data-style-name="${style.id}">${style.name}</h3><p data-style-description="${style.id}">${style.description}</p><div class="service-foot"><span class="price" data-style-price="${style.id}">${style.price}</span><button class="choose" type="button" data-style="${style.id}">Choisir</button></div></div></article>`).join('');
+        c.styles.forEach((style) => {
+          $(`[data-view-photo="${style.id}"]`).addEventListener('click', () => showPhoto(style));
+        });
+      };
+      renderServices();
+      $('#style').insertAdjacentHTML('beforeend', c.styles.map((style) => `<option value="${style.id}">${style.name}</option>`).join(''));
+      const applyLanguage = () => {
+        $$('[data-i18n]').forEach((el) => {
+          const value = t(el.dataset.i18n);
+          const textNode = [...el.childNodes].find((node) => node.nodeType === Node.TEXT_NODE);
+          if (textNode) textNode.nodeValue = value;
+          else el.textContent = value;
+        });
+        const content = contentFor();
+        $$('[data-content]').forEach((el) => { el.textContent = content[el.dataset.content] || c.content.fr[el.dataset.content] || ''; });
+        $$('[data-content-alt]').forEach((el) => { el.alt = content[el.dataset.contentAlt] || c.content.fr[el.dataset.contentAlt] || ''; });
+        $$('[data-content-placeholder]').forEach((el) => { el.placeholder = content[el.dataset.contentPlaceholder] || c.content.fr[el.dataset.contentPlaceholder] || ''; });
+        $$('[data-content-aria]').forEach((el) => { el.setAttribute('aria-label', content[el.dataset.contentAria] || c.content.fr[el.dataset.contentAria] || ''); });
+        $('#language-select').value = currentLanguage;
+        document.documentElement.lang = currentLanguage === 'mg' ? 'mg' : currentLanguage;
+        $('[data-tagline]').textContent = c.taglines[currentLanguage] || c.tagline;
+        $('#style').options[0].textContent = t('stylePlaceholder');
+        c.styles.forEach((style) => {
+          const translated = content.styles[style.id] || c.content.fr.styles[style.id];
+          $(`[data-style-alt="${style.id}"]`).alt = translated.name;
+          $(`[data-style-fallback="${style.id}"]`).textContent = translated.name.charAt(0);
+          $(`[data-style-tag="${style.id}"]`).textContent = translated.tag;
+          $(`[data-style-name="${style.id}"]`).textContent = translated.name;
+          $(`[data-style-description="${style.id}"]`).textContent = translated.description;
+          $(`[data-style-price="${style.id}"]`).textContent = translated.price;
+          const photoButton = $(`[data-view-photo="${style.id}"]`);
+          photoButton.setAttribute('aria-label', `${t('viewPhoto')}: ${translated.name}`);
+          photoButton.title = t('viewPhoto');
+          $('#style').querySelector(`option[value="${style.id}"]`).textContent = translated.name;
+        });
+        $('#photo-dialog-close').setAttribute('aria-label', t('closePhoto'));
+        $('#steps').innerHTML = content.steps.map((step, i) => `<div class="step"><span class="step-number">0${i + 1}</span><div><h3>${step.title}</h3><p>${step.text}</p></div></div>`).join('');
+        $$('.choose').forEach((button) => { button.textContent = t('choose'); });
+        document.title = `${c.businessName} — ${c.city}`;
+      };
+      applyLanguage();
+      const updateLinks = () => { const message = messageFor(); $('#message-preview').textContent = message; $('[data-sms]').href = `sms:${phoneClean}?body=${enc(message)}`; $('[data-tel]').href = `tel:${phoneClean}`; };
+      $('#language-select').addEventListener('change', (event) => { currentLanguage = event.target.value; localStorage.setItem('tresses-language', currentLanguage); applyLanguage(); updateLinks(); });
+      $('#photo-dialog-close').addEventListener('click', () => photoDialog.close());
+      photoDialog.addEventListener('click', (event) => { if (event.target === photoDialog) photoDialog.close(); });
+      $('#booking-form').addEventListener('input', updateLinks);
+      $('#booking-form').addEventListener('change', updateLinks);
+      $('#booking-form').addEventListener('submit', (event) => { event.preventDefault(); window.location.href = `https://wa.me/${c.whatsapp}?text=${enc(messageFor())}`; });
+      $$('.choose').forEach((button) => button.addEventListener('click', () => { $('#style').value = button.dataset.style; $$('.choose').forEach((item) => item.classList.remove('is-selected')); button.classList.add('is-selected'); $('#reservation').scrollIntoView({ behavior:'smooth', block:'center' }); updateLinks(); }));
+      updateLinks();
+    }());
+  </script>
+</body>
+</html>
